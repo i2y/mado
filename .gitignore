@@ -1,0 +1,11 @@
+/target/
+/tmp/
+/lib/mado/mado.bundle
+*.bundle
+*.so
+*.dll
+*.dylib
+Gemfile.lock
+.claude/
+*.gem
+pkg/

@@ -1,0 +1,23 @@
+[package]
+name = "mado"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+magnus = "0.8"
+rb-sys = "*"
+tao = "0.34"
+muda = "0.17"
+tray-icon = "0.21"
+dark-light = "2.0"
+arboard = "3.6"
+global-hotkey = "0.7"
+wry = { version = "0.54", features = ["devtools"] }
+vello = "0.7"
+parley = "0.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+pollster = "0.4"
