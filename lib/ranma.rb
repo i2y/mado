@@ -1,7 +1,7 @@
-require_relative "mado/version"
-require_relative "mado/mado"
+require_relative "ranma/version"
+require_relative "ranma/ranma"
 
-module Mado
+module Ranma
   class << self
     alias_method :_run, :run
 

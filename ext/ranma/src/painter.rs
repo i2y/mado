@@ -122,7 +122,7 @@ impl PainterInner {
     }
 }
 
-#[magnus::wrap(class = "Mado::Painter", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::Painter", free_immediately, size)]
 pub struct RbPainter {
     surface: Value,
     inner: RefCell<PainterInner>,
@@ -820,7 +820,7 @@ fn load_image(path: &str, use_cache: bool) -> Result<peniko::ImageData, Error> {
 
 // --- PainterStyle ---
 
-#[magnus::wrap(class = "Mado::PainterStyle", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::PainterStyle", free_immediately, size)]
 pub struct RbPainterStyle {
     fill_color: Option<String>,
     stroke_color: Option<String>,
@@ -921,7 +921,7 @@ impl RbPainterStyle {
 
 // --- PainterShadow ---
 
-#[magnus::wrap(class = "Mado::PainterShadow", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::PainterShadow", free_immediately, size)]
 pub struct RbPainterShadow {
     color: String,
     offset_x: f32,
@@ -986,7 +986,7 @@ impl RbPainterShadow {
 
 // --- PainterFontMetrics ---
 
-#[magnus::wrap(class = "Mado::PainterFontMetrics", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::PainterFontMetrics", free_immediately, size)]
 pub struct RbPainterFontMetrics {
     ascent: f32,
     descent: f32,

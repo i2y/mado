@@ -1,16 +1,16 @@
-require_relative "../lib/mado"
+require_relative "../lib/ranma"
 
-Mado::App.start do
-  window = Mado::AppWindow.new(
+Ranma::App.start do
+  window = Ranma::AppWindow.new(
     title: "Event Handling Example",
-    inner_size: Mado::LogicalSize.new(800, 600)
+    inner_size: Ranma::LogicalSize.new(800, 600)
   )
 
   window.on_event do |event|
     case event[:type]
     when :close_requested
       puts "Window close requested"
-      Mado::App.exit
+      Ranma::App.exit
     when :resized
       puts "Resized: #{event[:width]}x#{event[:height]}"
     when :moved

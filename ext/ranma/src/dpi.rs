@@ -1,6 +1,6 @@
 use magnus::{function, method, prelude::*, Error, Ruby};
 
-#[magnus::wrap(class = "Mado::PhysicalSize", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::PhysicalSize", free_immediately, size)]
 #[derive(Clone, Copy, Debug)]
 pub struct RbPhysicalSize {
     pub width: u32,
@@ -25,7 +25,7 @@ impl RbPhysicalSize {
     }
 
     pub fn inspect(&self) -> String {
-        format!("#<Mado::PhysicalSize {}x{}>", self.width, self.height)
+        format!("#<Ranma::PhysicalSize {}x{}>", self.width, self.height)
     }
 
     pub fn to_s(&self) -> String {
@@ -48,7 +48,7 @@ impl From<RbPhysicalSize> for tao::dpi::PhysicalSize<u32> {
     }
 }
 
-#[magnus::wrap(class = "Mado::LogicalSize", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::LogicalSize", free_immediately, size)]
 #[derive(Clone, Copy, Debug)]
 pub struct RbLogicalSize {
     pub width: f64,
@@ -73,7 +73,7 @@ impl RbLogicalSize {
     }
 
     pub fn inspect(&self) -> String {
-        format!("#<Mado::LogicalSize {}x{}>", self.width, self.height)
+        format!("#<Ranma::LogicalSize {}x{}>", self.width, self.height)
     }
 
     pub fn to_s(&self) -> String {
@@ -96,7 +96,7 @@ impl From<RbLogicalSize> for tao::dpi::LogicalSize<f64> {
     }
 }
 
-#[magnus::wrap(class = "Mado::PhysicalPosition", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::PhysicalPosition", free_immediately, size)]
 #[derive(Clone, Copy, Debug)]
 pub struct RbPhysicalPosition {
     pub x: i32,
@@ -121,7 +121,7 @@ impl RbPhysicalPosition {
     }
 
     pub fn inspect(&self) -> String {
-        format!("#<Mado::PhysicalPosition ({}, {})>", self.x, self.y)
+        format!("#<Ranma::PhysicalPosition ({}, {})>", self.x, self.y)
     }
 
     pub fn to_s(&self) -> String {
@@ -141,7 +141,7 @@ impl From<RbPhysicalPosition> for tao::dpi::PhysicalPosition<i32> {
     }
 }
 
-#[magnus::wrap(class = "Mado::LogicalPosition", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::LogicalPosition", free_immediately, size)]
 #[derive(Clone, Copy, Debug)]
 pub struct RbLogicalPosition {
     pub x: f64,
@@ -166,7 +166,7 @@ impl RbLogicalPosition {
     }
 
     pub fn inspect(&self) -> String {
-        format!("#<Mado::LogicalPosition ({}, {})>", self.x, self.y)
+        format!("#<Ranma::LogicalPosition ({}, {})>", self.x, self.y)
     }
 
     pub fn to_s(&self) -> String {

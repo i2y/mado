@@ -1,7 +1,7 @@
 use magnus::{method, prelude::*, Error, Ruby};
 use tao::event_loop::EventLoopProxy;
 
-#[magnus::wrap(class = "Mado::EventLoopProxy", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::EventLoopProxy", free_immediately, size)]
 pub struct RbEventLoopProxy {
     inner: EventLoopProxy<()>,
 }
@@ -21,7 +21,7 @@ impl RbEventLoopProxy {
     }
 
     pub fn inspect(&self) -> String {
-        "#<Mado::EventLoopProxy>".to_string()
+        "#<Ranma::EventLoopProxy>".to_string()
     }
 }
 

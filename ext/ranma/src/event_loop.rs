@@ -6,7 +6,7 @@ use crate::events::convert_event;
 use crate::window::{RbWindow, create_window_from_hash};
 use crate::monitor::RbMonitorHandle;
 
-#[magnus::wrap(class = "Mado::EventLoopTarget", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::EventLoopTarget", free_immediately, size)]
 pub struct RbEventLoopTarget {
     ptr: RefCell<Option<*const EventLoopWindowTarget<()>>>,
 }
@@ -33,7 +33,7 @@ impl RbEventLoopTarget {
             Some(ptr) => Ok(f(unsafe { &*ptr })),
             None => Err(Error::new(
                 unsafe { Ruby::get_unchecked() }.exception_runtime_error(),
-                "EventLoopTarget is only valid inside the Mado.run callback",
+                "EventLoopTarget is only valid inside the Ranma.run callback",
             )),
         }
     }
@@ -48,7 +48,7 @@ impl RbEventLoopTarget {
             }
             None => Err(Error::new(
                 ruby.exception_runtime_error(),
-                "EventLoopTarget is only valid inside the Mado.run callback",
+                "EventLoopTarget is only valid inside the Ranma.run callback",
             )),
         }
     }
@@ -96,7 +96,7 @@ fn parse_control_flow(value: Value) -> ControlFlow {
     ControlFlow::Wait
 }
 
-pub fn mado_run(callback: Proc) -> Result<i32, Error> {
+pub fn ranma_run(callback: Proc) -> Result<i32, Error> {
     let mut event_loop = EventLoop::new();
 
     let exit_code = event_loop.run_return(|event, target, control_flow| {
@@ -124,7 +124,7 @@ pub fn mado_run(callback: Proc) -> Result<i32, Error> {
                 *control_flow = parse_control_flow(val);
             }
             Err(e) => {
-                eprintln!("Mado: Error in event callback: {}", e);
+                eprintln!("Ranma: Error in event callback: {}", e);
                 *control_flow = ControlFlow::ExitWithCode(1);
             }
         }
@@ -134,7 +134,7 @@ pub fn mado_run(callback: Proc) -> Result<i32, Error> {
 }
 
 pub fn define_event_loop(ruby: &Ruby, module: &magnus::RModule) -> Result<(), Error> {
-    module.define_module_function("run", function!(mado_run, 1))?;
+    module.define_module_function("run", function!(ranma_run, 1))?;
 
     let target_class = module.define_class("EventLoopTarget", ruby.class_object())?;
     target_class.define_method("create_window", method!(RbEventLoopTarget::create_window, 1))?;

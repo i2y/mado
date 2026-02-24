@@ -1,6 +1,6 @@
 use magnus::{function, prelude::*, Error, Ruby};
 
-fn mado_clipboard_get_text() -> Result<String, Error> {
+fn ranma_clipboard_get_text() -> Result<String, Error> {
     let ruby = unsafe { Ruby::get_unchecked() };
     let mut clipboard = arboard::Clipboard::new().map_err(|e| {
         Error::new(
@@ -16,7 +16,7 @@ fn mado_clipboard_get_text() -> Result<String, Error> {
     })
 }
 
-fn mado_clipboard_set_text(text: String) -> Result<(), Error> {
+fn ranma_clipboard_set_text(text: String) -> Result<(), Error> {
     let ruby = unsafe { Ruby::get_unchecked() };
     let mut clipboard = arboard::Clipboard::new().map_err(|e| {
         Error::new(
@@ -32,7 +32,7 @@ fn mado_clipboard_set_text(text: String) -> Result<(), Error> {
     })
 }
 
-fn mado_clipboard_clear() -> Result<(), Error> {
+fn ranma_clipboard_clear() -> Result<(), Error> {
     let ruby = unsafe { Ruby::get_unchecked() };
     let mut clipboard = arboard::Clipboard::new().map_err(|e| {
         Error::new(
@@ -50,8 +50,8 @@ fn mado_clipboard_clear() -> Result<(), Error> {
 
 pub fn define_clipboard_class(ruby: &Ruby, module: &magnus::RModule) -> Result<(), Error> {
     let class = module.define_class("Clipboard", ruby.class_object())?;
-    class.define_singleton_method("get_text", function!(mado_clipboard_get_text, 0))?;
-    class.define_singleton_method("set_text", function!(mado_clipboard_set_text, 1))?;
-    class.define_singleton_method("clear", function!(mado_clipboard_clear, 0))?;
+    class.define_singleton_method("get_text", function!(ranma_clipboard_get_text, 0))?;
+    class.define_singleton_method("set_text", function!(ranma_clipboard_set_text, 1))?;
+    class.define_singleton_method("clear", function!(ranma_clipboard_clear, 0))?;
     Ok(())
 }

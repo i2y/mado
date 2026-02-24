@@ -29,7 +29,7 @@ pub fn clear_video_modes() {
     });
 }
 
-#[magnus::wrap(class = "Mado::VideoMode", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::VideoMode", free_immediately, size)]
 pub struct RbVideoMode {
     width: u32,
     height: u32,
@@ -61,13 +61,13 @@ impl RbVideoMode {
 
     pub fn inspect(&self) -> String {
         format!(
-            "#<Mado::VideoMode {}x{} {}bit @{}Hz>",
+            "#<Ranma::VideoMode {}x{} {}bit @{}Hz>",
             self.width, self.height, self.bit_depth, self.refresh_rate
         )
     }
 }
 
-#[magnus::wrap(class = "Mado::MonitorHandle", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::MonitorHandle", free_immediately, size)]
 pub struct RbMonitorHandle {
     inner: MonitorHandle,
 }
@@ -119,7 +119,7 @@ impl RbMonitorHandle {
 
     pub fn inspect(&self) -> String {
         format!(
-            "#<Mado::MonitorHandle name={:?} size={:?} scale_factor={}>",
+            "#<Ranma::MonitorHandle name={:?} size={:?} scale_factor={}>",
             self.inner.name(),
             self.inner.size(),
             self.inner.scale_factor()

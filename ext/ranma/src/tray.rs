@@ -30,7 +30,7 @@ pub fn call_tray_event_handler(_ruby: &Ruby, hash: RHash) {
         if let Some(ref handler) = *borrow {
             let result: Result<Value, _> = handler.funcall("call", (hash,));
             if let Err(e) = result {
-                eprintln!("Mado: Error in tray event handler: {}", e);
+                eprintln!("Ranma: Error in tray event handler: {}", e);
             }
         }
     });
@@ -70,7 +70,7 @@ pub fn create_pending_trays() {
                         icons.borrow_mut().insert(tray_cfg.id, tray_icon);
                     });
                 }
-                Err(e) => eprintln!("Mado: Failed to create tray icon: {}", e),
+                Err(e) => eprintln!("Ranma: Failed to create tray icon: {}", e),
             }
         }
     });
@@ -82,7 +82,7 @@ pub fn clear_all() {
     TRAY_EVENT_HANDLER.with(|cell| *cell.borrow_mut() = None);
 }
 
-#[magnus::wrap(class = "Mado::TrayIcon", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::TrayIcon", free_immediately, size)]
 pub struct RbTrayIcon {
     tray_id: String,
 }
@@ -224,7 +224,7 @@ impl RbTrayIcon {
     }
 
     fn inspect(&self) -> String {
-        format!("#<Mado::TrayIcon id={}>", self.tray_id)
+        format!("#<Ranma::TrayIcon id={}>", self.tray_id)
     }
 }
 

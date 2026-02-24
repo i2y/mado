@@ -1,10 +1,10 @@
-# mado
+# ranma
 
 > Ruby bindings for native windowing, GPU 2D rendering, and WebView — powered by Rust.
 > Wraps [tao](https://github.com/tauri-apps/tao), [wry](https://github.com/tauri-apps/wry),
 > [Vello](https://github.com/linebender/vello), [muda](https://github.com/tauri-apps/muda), and more.
 
-[![Gem Version](https://badge.fury.io/rb/mado.svg)](https://badge.fury.io/rb/mado)
+[![Gem Version](https://badge.fury.io/rb/ranma.svg)](https://badge.fury.io/rb/ranma)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey)
 
@@ -33,7 +33,7 @@
 Add to your Gemfile:
 
 ```ruby
-gem "mado"
+gem "ranma"
 ```
 
 Then run:
@@ -45,24 +45,24 @@ bundle install
 Or install directly:
 
 ```bash
-gem install mado
+gem install ranma
 ```
 
 ## Quick Start
 
 ```ruby
-require "mado"
+require "ranma"
 
-Mado::App.start do
-  window = Mado::AppWindow.new(
-    title: "Hello Mado!",
-    inner_size: Mado::LogicalSize.new(800, 600)
+Ranma::App.start do
+  window = Ranma::AppWindow.new(
+    title: "Hello Ranma!",
+    inner_size: Ranma::LogicalSize.new(800, 600)
   )
 
   window.on_event do |event|
     case event[:type]
     when :close_requested
-      Mado::App.exit
+      Ranma::App.exit
     end
   end
 
@@ -75,17 +75,17 @@ end
 ### App Lifecycle
 
 ```ruby
-Mado::App.start { ... }    # Start the event loop; block runs before the loop begins
-Mado::App.exit             # Request application exit
-Mado::App.request_redraw   # Request a redraw of all windows
+Ranma::App.start { ... }    # Start the event loop; block runs before the loop begins
+Ranma::App.exit             # Request application exit
+Ranma::App.request_redraw   # Request a redraw of all windows
 ```
 
-### Window (`Mado::AppWindow`)
+### Window (`Ranma::AppWindow`)
 
 ```ruby
-window = Mado::AppWindow.new(
+window = Ranma::AppWindow.new(
   title: "My App",
-  inner_size: Mado::LogicalSize.new(800, 600)
+  inner_size: Ranma::LogicalSize.new(800, 600)
 )
 
 window.on_event { |event| ... }   # Per-window event handler
@@ -94,13 +94,13 @@ window.visible = true
 window.title = "New Title"
 window.resizable = true
 window.decorations = true
-window.inner_size                  # => Mado::LogicalSize
-window.outer_position              # => Mado::LogicalPosition
+window.inner_size                  # => Ranma::LogicalSize
+window.outer_position              # => Ranma::LogicalPosition
 window.scale_factor                # => Float
 
 window.set_fullscreen_borderless   # Borderless fullscreen
 window.set_fullscreen_exclusive(video_mode)  # Exclusive fullscreen
-window.set_ime_position([x, y])  # or Mado::LogicalPosition.new(x, y)
+window.set_ime_position([x, y])  # or Ranma::LogicalPosition.new(x, y)
 window.setup_ime_preedit           # Enable IME preedit events (macOS)
 ```
 
@@ -125,12 +125,12 @@ window.setup_ime_preedit           # Enable IME preedit events (macOS)
 ### Menus
 
 ```ruby
-menu = Mado::Menu.new
-submenu = Mado::Submenu.new("File", enabled: true)
-item = Mado::MenuItem.new("Open", enabled: true, accelerator: "CmdOrCtrl+O")
-check = Mado::CheckMenuItem.new("Show Toolbar", enabled: true, checked: true)
-sep = Mado::PredefinedMenuItem.separator
-quit = Mado::PredefinedMenuItem.quit
+menu = Ranma::Menu.new
+submenu = Ranma::Submenu.new("File", enabled: true)
+item = Ranma::MenuItem.new("Open", enabled: true, accelerator: "CmdOrCtrl+O")
+check = Ranma::CheckMenuItem.new("Show Toolbar", enabled: true, checked: true)
+sep = Ranma::PredefinedMenuItem.separator
+quit = Ranma::PredefinedMenuItem.quit
 
 submenu.append(item)
 submenu.append(check)
@@ -139,23 +139,23 @@ submenu.append(quit)
 menu.append(submenu)
 menu.init_for_nsapp   # macOS: set as the application menu
 
-Mado::App.on_menu_event { |event| puts event[:id] }
+Ranma::App.on_menu_event { |event| puts event[:id] }
 ```
 
 ### System Tray
 
 ```ruby
-tray = Mado::TrayIcon.new(icon_path: "icon.png", menu: menu)
+tray = Ranma::TrayIcon.new(icon_path: "icon.png", menu: menu)
 
-Mado::App.on_tray_event { |event| puts event.inspect }
+Ranma::App.on_tray_event { |event| puts event.inspect }
 ```
 
 ### WebView
 
 ```ruby
-webview = Mado::WebView.new(window, url: "https://example.com")
+webview = Ranma::WebView.new(window, url: "https://example.com")
 # or
-webview = Mado::WebView.new(window, html: "<h1>Hello</h1>")
+webview = Ranma::WebView.new(window, html: "<h1>Hello</h1>")
 
 webview.load_url("https://example.com")
 webview.load_html("<h1>Hello</h1>")
@@ -172,14 +172,14 @@ webview.on_navigation { |url| puts url }
 ### GPU 2D Graphics
 
 ```ruby
-surface = Mado::GpuSurface.new(window)
-painter = Mado::Painter.new(surface)
+surface = Ranma::GpuSurface.new(window)
+painter = Ranma::Painter.new(surface)
 
 window.on_event do |event|
   if event[:type] == :redraw_requested
     painter.clear_all("#ffffff")
 
-    style = Mado::PainterStyle.new(
+    style = Ranma::PainterStyle.new(
       fill_color: "#3366cc",
       stroke_color: "#000000",
       stroke_width: 2.0,
@@ -209,7 +209,7 @@ end
 | Method | Description |
 |---|---|
 | `clear_all(color_hex = nil)` | Fill entire surface with a hex color (e.g. `"#ffffff"`); omit to clear to transparent |
-| `style(painter_style)` | Set the active `Mado::PainterStyle` for subsequent draw calls |
+| `style(painter_style)` | Set the active `Ranma::PainterStyle` for subsequent draw calls |
 | `fill_rect(x, y, w, h)` | Filled rectangle (respects `border_radius` from active style) |
 | `stroke_rect(x, y, w, h)` | Stroked rectangle |
 | `fill_circle(cx, cy, r)` | Filled circle |
@@ -217,7 +217,7 @@ end
 | `stroke_arc(cx, cy, r, start_angle, end_angle)` | Stroked arc |
 | `fill_triangle(x1,y1, x2,y2, x3,y3)` | Filled triangle |
 | `fill_text(text, x, y, max_width)` | Text rendering; `max_width` is a Float or `nil` |
-| `measure_text(text)` | Returns `Mado::PainterFontMetrics` |
+| `measure_text(text)` | Returns `Ranma::PainterFontMetrics` |
 | `draw_image(path, x, y, w, h)` | Draw image from file |
 | `measure_image(path)` | Returns `[width, height]` |
 | `begin_path / path_move_to / path_line_to / fill_path` | Path drawing |
@@ -229,15 +229,15 @@ end
 ### Clipboard
 
 ```ruby
-Mado::Clipboard.set_text("Hello, world!")
-text = Mado::Clipboard.get_text
-Mado::Clipboard.clear
+Ranma::Clipboard.set_text("Hello, world!")
+text = Ranma::Clipboard.get_text
+Ranma::Clipboard.clear
 ```
 
 ### HotKey
 
 ```ruby
-hotkey = Mado::HotKey.new(modifiers: [:ctrl, :shift], key: :a)
+hotkey = Ranma::HotKey.new(modifiers: [:ctrl, :shift], key: :a)
 hotkey.register { puts "Ctrl+Shift+A pressed!" }
 hotkey.unregister
 ```
@@ -245,16 +245,16 @@ hotkey.unregister
 ### Theme
 
 ```ruby
-theme = Mado::Theme.detect  # => :dark | :light | :unspecified
+theme = Ranma::Theme.detect  # => :dark | :light | :unspecified
 ```
 
 ### DPI Types
 
 ```ruby
-Mado::LogicalSize.new(width, height)
-Mado::PhysicalSize.new(width, height)
-Mado::LogicalPosition.new(x, y)
-Mado::PhysicalPosition.new(x, y)
+Ranma::LogicalSize.new(width, height)
+Ranma::PhysicalSize.new(width, height)
+Ranma::LogicalPosition.new(x, y)
+Ranma::PhysicalPosition.new(x, y)
 ```
 
 ## Examples
@@ -265,7 +265,7 @@ The `examples/` directory contains runnable demonstrations:
 |---|---|
 | `basic_window.rb` | Minimal window using the high-level API |
 | `event_handling.rb` | Per-window event handling |
-| `low_level.rb` | Low-level `Mado.run` API |
+| `low_level.rb` | Low-level `Ranma.run` API |
 | `menu_example.rb` | Native menu bar with menu events |
 | `full_featured.rb` | Full demo: menus, tray, IME, monitors |
 | `clipboard_example.rb` | Clipboard read/write operations |
@@ -282,8 +282,8 @@ bundle exec ruby examples/basic_window.rb
 ## Building from Source
 
 ```bash
-git clone https://github.com/i2y/mado
-cd mado
+git clone https://github.com/i2y/ranma
+cd ranma
 bundle install
 bundle exec rake compile
 ```

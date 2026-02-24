@@ -21,7 +21,7 @@ struct Inner {
     height: u32,
 }
 
-#[magnus::wrap(class = "Mado::GpuSurface", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::GpuSurface", free_immediately, size)]
 pub struct RbGpuSurface {
     inner: RefCell<Inner>,
 }
@@ -175,7 +175,7 @@ impl RbGpuSurface {
 
         let (device, queue) = pollster::block_on(adapter.request_device(
             &wgpu::DeviceDescriptor {
-                label: Some("mado_device"),
+                label: Some("ranma_device"),
                 required_features: wgpu::Features::empty(),
                 required_limits: wgpu::Limits::default(),
                 memory_hints: wgpu::MemoryHints::default(),

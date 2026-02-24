@@ -20,7 +20,7 @@ use magnus::{Error, Ruby};
 
 #[magnus::init]
 fn init(ruby: &Ruby) -> Result<(), Error> {
-    let module = ruby.define_module("Mado")?;
+    let module = ruby.define_module("Ranma")?;
 
     dpi::define_dpi_classes(ruby, &module)?;
     window::define_window_class(ruby, &module)?;

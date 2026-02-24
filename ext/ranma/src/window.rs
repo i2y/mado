@@ -8,7 +8,7 @@ use crate::monitor::{RbMonitorHandle, RbVideoMode, get_tao_video_mode};
 use crate::app;
 use crate::window_store;
 
-#[magnus::wrap(class = "Mado::Window", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::Window", free_immediately, size)]
 pub struct RbWindow {
     inner: RefCell<Option<Window>>,
 }
@@ -171,8 +171,8 @@ impl RbWindow {
     pub fn inspect(&self) -> String {
         let borrow = self.inner.borrow();
         match borrow.as_ref() {
-            Some(w) => format!("#<Mado::Window id={:?} title={:?}>", w.id(), w.title()),
-            None => "#<Mado::Window (destroyed)>".to_string(),
+            Some(w) => format!("#<Ranma::Window id={:?} title={:?}>", w.id(), w.title()),
+            None => "#<Ranma::Window (destroyed)>".to_string(),
         }
     }
 }
@@ -323,7 +323,7 @@ pub fn define_window_class(ruby: &Ruby, module: &magnus::RModule) -> Result<(), 
 
 // --- High-level API: RbAppWindow ---
 
-#[magnus::wrap(class = "Mado::AppWindow", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::AppWindow", free_immediately, size)]
 pub struct RbAppWindow {
     window_id: WindowId,
 }
@@ -636,10 +636,10 @@ impl RbAppWindow {
 
     pub fn inspect(&self) -> Result<String, Error> {
         match window_store::with_window(&self.window_id, |w| {
-            format!("#<Mado::AppWindow id={:?} title={:?}>", w.id(), w.title())
+            format!("#<Ranma::AppWindow id={:?} title={:?}>", w.id(), w.title())
         }) {
             Some(s) => Ok(s),
-            None => Ok("#<Mado::AppWindow (destroyed)>".to_string()),
+            None => Ok("#<Ranma::AppWindow (destroyed)>".to_string()),
         }
     }
 }

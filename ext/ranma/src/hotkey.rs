@@ -22,7 +22,7 @@ pub fn dispatch_hotkey_event(id: u32) {
         if let Some(handler) = handlers.get(&id) {
             let result: Result<Value, _> = handler.funcall("call", ());
             if let Err(e) = result {
-                eprintln!("Mado: Error in hotkey handler: {}", e);
+                eprintln!("Ranma: Error in hotkey handler: {}", e);
             }
         }
     });
@@ -156,7 +156,7 @@ fn symbols_to_modifiers(ruby: &Ruby, arr: RArray) -> Result<GhModifiers, Error> 
     Ok(mods)
 }
 
-#[magnus::wrap(class = "Mado::HotKey", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::HotKey", free_immediately, size)]
 pub struct RbHotKey {
     hotkey: global_hotkey::hotkey::HotKey,
 }
@@ -229,7 +229,7 @@ impl RbHotKey {
     }
 
     fn inspect(&self) -> String {
-        format!("#<Mado::HotKey id={}>", self.hotkey.id())
+        format!("#<Ranma::HotKey id={}>", self.hotkey.id())
     }
 }
 

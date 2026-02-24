@@ -1,20 +1,20 @@
-require_relative "../lib/mado"
+require_relative "../lib/ranma"
 
-Mado::App.start do
-  window = Mado::AppWindow.new(
+Ranma::App.start do
+  window = Ranma::AppWindow.new(
     title: "HotKey Example",
-    inner_size: Mado::LogicalSize.new(400, 300)
+    inner_size: Ranma::LogicalSize.new(400, 300)
   )
 
   window.on_event do |event|
     case event[:type]
     when :close_requested
-      Mado::App.exit
+      Ranma::App.exit
     end
   end
 
   # Register Ctrl+Shift+A global hotkey
-  hotkey = Mado::HotKey.new([:control, :shift], :a)
+  hotkey = Ranma::HotKey.new([:control, :shift], :a)
   hotkey.register do
     puts "Ctrl+Shift+A pressed!"
   end

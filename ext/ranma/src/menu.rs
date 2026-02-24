@@ -148,7 +148,7 @@ fn append_item_to_submenu(submenu: &muda::Submenu, item: Value) -> Result<(), Er
 
 // --- Menu ---
 
-#[magnus::wrap(class = "Mado::Menu", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::Menu", free_immediately, size)]
 pub struct RbMenu {
     menu_id: String,
 }
@@ -193,13 +193,13 @@ impl RbMenu {
     }
 
     fn inspect(&self) -> String {
-        format!("#<Mado::Menu id={}>", self.menu_id)
+        format!("#<Ranma::Menu id={}>", self.menu_id)
     }
 }
 
 // --- Submenu ---
 
-#[magnus::wrap(class = "Mado::Submenu", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::Submenu", free_immediately, size)]
 pub struct RbSubmenu {
     menu_id: String,
 }
@@ -273,13 +273,13 @@ impl RbSubmenu {
 
     fn inspect(&self) -> String {
         let text = self.text();
-        format!("#<Mado::Submenu id={} text={:?}>", self.menu_id, text)
+        format!("#<Ranma::Submenu id={} text={:?}>", self.menu_id, text)
     }
 }
 
 // --- MenuItem ---
 
-#[magnus::wrap(class = "Mado::MenuItem", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::MenuItem", free_immediately, size)]
 pub struct RbMenuItem {
     menu_id: String,
 }
@@ -332,13 +332,13 @@ impl RbMenuItem {
 
     fn inspect(&self) -> String {
         let text = self.text();
-        format!("#<Mado::MenuItem id={} text={:?}>", self.menu_id, text)
+        format!("#<Ranma::MenuItem id={} text={:?}>", self.menu_id, text)
     }
 }
 
 // --- CheckMenuItem ---
 
-#[magnus::wrap(class = "Mado::CheckMenuItem", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::CheckMenuItem", free_immediately, size)]
 pub struct RbCheckMenuItem {
     menu_id: String,
 }
@@ -408,13 +408,13 @@ impl RbCheckMenuItem {
     fn inspect(&self) -> String {
         let text = self.text();
         let checked = self.is_checked();
-        format!("#<Mado::CheckMenuItem id={} text={:?} checked={}>", self.menu_id, text, checked)
+        format!("#<Ranma::CheckMenuItem id={} text={:?} checked={}>", self.menu_id, text, checked)
     }
 }
 
 // --- PredefinedMenuItem ---
 
-#[magnus::wrap(class = "Mado::PredefinedMenuItem", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::PredefinedMenuItem", free_immediately, size)]
 pub struct RbPredefinedMenuItem {
     menu_id: String,
 }
@@ -509,7 +509,7 @@ impl RbPredefinedMenuItem {
     }
 
     fn inspect(&self) -> String {
-        format!("#<Mado::PredefinedMenuItem id={}>", self.menu_id)
+        format!("#<Ranma::PredefinedMenuItem id={}>", self.menu_id)
     }
 }
 

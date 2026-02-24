@@ -1,22 +1,22 @@
-require_relative "../lib/mado"
+require_relative "../lib/ranma"
 
 # Clipboard example: get, set, clear
-puts "=== Mado Clipboard Example ==="
+puts "=== Ranma Clipboard Example ==="
 
 # Set text
-Mado::Clipboard.set_text("Hello from Mado!")
-puts "Set clipboard: 'Hello from Mado!'"
+Ranma::Clipboard.set_text("Hello from Ranma!")
+puts "Set clipboard: 'Hello from Ranma!'"
 
 # Get text
-text = Mado::Clipboard.get_text
+text = Ranma::Clipboard.get_text
 puts "Got clipboard: '#{text}'"
 
 # Clear
-Mado::Clipboard.clear
+Ranma::Clipboard.clear
 puts "Clipboard cleared"
 
 begin
-  text = Mado::Clipboard.get_text
+  text = Ranma::Clipboard.get_text
   puts "After clear: '#{text}'"
 rescue => e
   puts "After clear: (empty or error: #{e.message})"

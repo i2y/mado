@@ -1,4 +1,4 @@
 require "mkmf"
 require "rb_sys/mkmf"
 
-create_rust_makefile("mado/mado")
+create_rust_makefile("ranma/ranma")

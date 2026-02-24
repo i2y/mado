@@ -51,7 +51,7 @@ pub fn dispatch_event(_ruby: &Ruby, id: &WindowId, event_hash: RHash) {
             if let Some(ref handler) = data.event_handler {
                 let result: Result<Value, _> = handler.funcall("call", (event_hash,));
                 if let Err(e) = result {
-                    eprintln!("Mado: Error in window event handler: {}", e);
+                    eprintln!("Ranma: Error in window event handler: {}", e);
                 }
             }
         }

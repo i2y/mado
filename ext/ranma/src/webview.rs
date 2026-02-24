@@ -18,7 +18,7 @@ struct WebViewHandlers {
     navigation_handler: Option<Value>,
 }
 
-#[magnus::wrap(class = "Mado::WebView", free_immediately, size)]
+#[magnus::wrap(class = "Ranma::WebView", free_immediately, size)]
 pub struct RbWebView {
     webview_id: u64,
 }
@@ -82,7 +82,7 @@ impl RbWebView {
                             if let Some(ref handler) = h.ipc_handler {
                                 let result: Result<Value, _> = handler.funcall("call", (body,));
                                 if let Err(e) = result {
-                                    eprintln!("Mado: Error in IPC handler: {}", e);
+                                    eprintln!("Ranma: Error in IPC handler: {}", e);
                                 }
                             }
                         }
@@ -97,7 +97,7 @@ impl RbWebView {
                                 match result {
                                     Ok(val) => bool::try_convert(val).unwrap_or(true),
                                     Err(e) => {
-                                        eprintln!("Mado: Error in navigation handler: {}", e);
+                                        eprintln!("Ranma: Error in navigation handler: {}", e);
                                         true
                                     }
                                 }
@@ -302,7 +302,7 @@ impl RbWebView {
     }
 
     fn inspect(&self) -> String {
-        format!("#<Mado::WebView id={}>", self.webview_id)
+        format!("#<Ranma::WebView id={}>", self.webview_id)
     }
 }
 

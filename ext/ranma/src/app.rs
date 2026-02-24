@@ -43,7 +43,7 @@ where
     })
 }
 
-fn mado_app_start(callback: Proc) -> Result<(), Error> {
+fn ranma_app_start(callback: Proc) -> Result<(), Error> {
     let mut event_loop = EventLoopBuilder::with_user_event().build();
 
     #[cfg(target_os = "macos")]
@@ -84,7 +84,7 @@ fn mado_app_start(callback: Proc) -> Result<(), Error> {
     // Call the setup callback BEFORE run().
     let result = callback.call::<_, Value>(());
     if let Err(e) = result {
-        eprintln!("Mado: Error in App.start callback: {}", e);
+        eprintln!("Ranma: Error in App.start callback: {}", e);
         return Err(e);
     }
 
@@ -126,7 +126,7 @@ fn mado_app_start(callback: Proc) -> Result<(), Error> {
                         let _ = hash.aset(sym(&ruby, "menu_id"), e.id.0.clone());
                         let result: Result<Value, _> = handler.funcall("call", (hash,));
                         if let Err(err) = result {
-                            eprintln!("Mado: Error in menu event handler: {}", err);
+                            eprintln!("Ranma: Error in menu event handler: {}", err);
                         }
                     }
                 });
@@ -191,7 +191,7 @@ fn mado_app_start(callback: Proc) -> Result<(), Error> {
     });
 }
 
-fn mado_app_exit() -> Result<(), Error> {
+fn ranma_app_exit() -> Result<(), Error> {
     EXIT_PROXY.with(|cell| {
         if let Some(proxy) = cell.borrow().as_ref() {
             let _ = proxy.send_event(UserEvent::Exit);
@@ -200,14 +200,14 @@ fn mado_app_exit() -> Result<(), Error> {
     Ok(())
 }
 
-fn mado_app_request_redraw() -> Result<(), Error> {
+fn ranma_app_request_redraw() -> Result<(), Error> {
     if let Some(proxy) = GLOBAL_PROXY.get() {
         let _ = proxy.send_event(UserEvent::Redraw);
     }
     Ok(())
 }
 
-fn mado_app_on_menu_event(handler: Value) -> Result<(), Error> {
+fn ranma_app_on_menu_event(handler: Value) -> Result<(), Error> {
     gc::register_mark_object(handler);
     APP_MENU_HANDLER.with(|cell| {
         *cell.borrow_mut() = Some(handler);
@@ -215,17 +215,17 @@ fn mado_app_on_menu_event(handler: Value) -> Result<(), Error> {
     Ok(())
 }
 
-fn mado_app_on_tray_event(handler: Value) -> Result<(), Error> {
+fn ranma_app_on_tray_event(handler: Value) -> Result<(), Error> {
     crate::tray::set_tray_event_handler(handler);
     Ok(())
 }
 
 pub fn define_app(ruby: &Ruby, module: &magnus::RModule) -> Result<(), Error> {
     let app_class = module.define_class("App", ruby.class_object())?;
-    app_class.define_singleton_method("start", function!(mado_app_start, 1))?;
-    app_class.define_singleton_method("exit", function!(mado_app_exit, 0))?;
-    app_class.define_singleton_method("request_redraw", function!(mado_app_request_redraw, 0))?;
-    app_class.define_singleton_method("on_menu_event", function!(mado_app_on_menu_event, 1))?;
-    app_class.define_singleton_method("on_tray_event", function!(mado_app_on_tray_event, 1))?;
+    app_class.define_singleton_method("start", function!(ranma_app_start, 1))?;
+    app_class.define_singleton_method("exit", function!(ranma_app_exit, 0))?;
+    app_class.define_singleton_method("request_redraw", function!(ranma_app_request_redraw, 0))?;
+    app_class.define_singleton_method("on_menu_event", function!(ranma_app_on_menu_event, 1))?;
+    app_class.define_singleton_method("on_tray_event", function!(ranma_app_on_tray_event, 1))?;
     Ok(())
 }
